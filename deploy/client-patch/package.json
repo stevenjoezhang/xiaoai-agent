@@ -8,7 +8,8 @@
     "extract": "bash src/extract.sh",
     "patch": "bash src/patch.sh",
     "squashfs": "bash src/squashfs.sh",
-    "build": "bash src/build.sh"
+    "build": "bash src/build.sh",
+    "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
     "@mi-gpt/miot": "^1.2.1"

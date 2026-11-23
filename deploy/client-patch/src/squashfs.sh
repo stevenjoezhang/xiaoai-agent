@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-set -e
+set -eo pipefail
 
 BASE_DIR=$(pwd)
 WORK_DIR=$BASE_DIR/temp
@@ -31,6 +31,8 @@ mksquashfs squashfs-root $FIRMWARE/root-patched.squashfs \
     -noappend -all-root -always-use-fragments -no-xattrs -no-exports \
     -p "dev/console c 600 0 0 5 1"
 
+# 从待发布的镜像读取，防止打包错误的 rootfs 或沿用旧密码。
+unsquashfs -cat "$FIRMWARE/root-patched.squashfs" etc/shadow | node "$BASE_DIR/src/ssh-password.mjs" verify
 
 # 校验固件大小上限
 MODEL=$(cat $BASE_DIR/assets/.model)
@@ -42,11 +44,7 @@ else
     exit 1
 fi
 
-if command -v gstat >/dev/null 2>&1; then
-    SIZE=$(gstat -L -c %s "$FIRMWARE/root-patched.squashfs")
-else
-    SIZE=$(stat -f %z "$FIRMWARE/root-patched.squashfs")
-fi
+SIZE=$(wc -c < "$FIRMWARE/root-patched.squashfs")
 SIZE_MB=$((SIZE / 1024 / 1024))
 IMAGE_MAX_SIZE_MB=$((IMAGE_MAX_SIZE / 1024 / 1024))
 

@@ -48,6 +48,8 @@ MI_DID=Xiaomi智能音箱Pro
 SSH_PASSWORD=open-xiaoai
 ```
 
+本地构建会直接读取 `.env`（支持 UTF-8 BOM 和 CRLF），无需执行 `source`。已导出的 `SSH_PASSWORD` 或 Docker 传入的同名环境变量优先；未设置时使用公开的默认密码，显式留空则报错。补丁完成后和最终 SquashFS 镜像中的 root 密码都会被校验，不匹配时构建停止。
+
 ### 1. 使用 Docker 打包固件（推荐）
 
 为了能够正常编译运行该项目，你需要安装以下依赖：
