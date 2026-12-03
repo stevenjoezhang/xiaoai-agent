@@ -23,7 +23,7 @@ DISABLED_FULL_DUPLEX=${XIAOAI_DISABLED_FULL_DUPLEX:-/data/mipns/dialog_continuou
 START_TIMEOUT=${XIAOAI_START_TIMEOUT:-30}
 WATCHDOG_INTERVAL=${XIAOAI_WATCHDOG_INTERVAL:-5}
 PNS_PROCESS_NAMES="mipns-xiaomi mipns-sai mipns-gmems mipns-siot mipns-aispeech mipns-horizon mipns-nuance"
-RUST_LOG=${RUST_LOG:-info}
+RUST_LOG=${RUST_LOG:-info,shairplay=warn}
 case "$0" in
     /*) LAUNCHER=$0 ;;
     *) LAUNCHER=$(pwd)/$0 ;;
