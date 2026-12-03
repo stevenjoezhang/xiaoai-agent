@@ -1,3 +1,8 @@
+logging:
+  level: warn
+  path: /data/open-xiaoai/xiaoai-agent.log
+  max_size_bytes: 2097152
+
 runtime:
   speech_socket: /tmp/mico_aivs_lab/usock/speech.usock
   session_idle_timeout_s: 20

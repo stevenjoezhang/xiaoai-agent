@@ -5,6 +5,7 @@ mod base;
 mod capture;
 mod config;
 mod device;
+mod logging;
 mod mcp;
 mod mcp_legacy_sse;
 mod music;
@@ -51,17 +52,19 @@ struct Cli {
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    tracing_subscriber::fmt()
-        .with_env_filter(
-            EnvFilter::try_from_default_env().unwrap_or_else(|_| "info,shairplay=warn".into()),
-        )
-        .init();
-
     let cli = Cli::parse();
     let config = Arc::new(
         AppConfig::load(&cli.config)
             .with_context(|| format!("failed to load config {}", cli.config.display()))?,
     );
+    logging::init(&config.logging)?;
+    tracing_subscriber::fmt()
+        .with_env_filter(
+            EnvFilter::try_from_default_env().unwrap_or(EnvFilter::try_new(&config.logging.level)?),
+        )
+        .with_ansi(false)
+        .init();
+
     let mut speech = SpeechService::bind(&config.runtime.speech_socket).await?;
     let speech_handle = speech.handle();
 

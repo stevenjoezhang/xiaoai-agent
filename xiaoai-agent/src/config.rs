@@ -9,6 +9,7 @@ use serde::Deserialize;
 pub struct AppConfig {
     pub root: Option<PathBuf>,
     pub runtime: RuntimeConfig,
+    pub logging: LoggingConfig,
     pub device: DeviceConfig,
     pub capture: CaptureConfig,
     pub asr: AsrConfig,
@@ -17,6 +18,24 @@ pub struct AppConfig {
     pub mcp: McpConfig,
     pub music: MusicConfig,
     pub airplay: AirPlayConfig,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(default)]
+pub struct LoggingConfig {
+    pub level: String,
+    pub path: PathBuf,
+    pub max_size_bytes: u64,
+}
+
+impl Default for LoggingConfig {
+    fn default() -> Self {
+        Self {
+            level: "warn".into(),
+            path: "/data/open-xiaoai/xiaoai-agent.log".into(),
+            max_size_bytes: 2 * 1024 * 1024,
+        }
+    }
 }
 
 impl AppConfig {

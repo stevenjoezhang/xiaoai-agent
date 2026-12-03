@@ -171,6 +171,12 @@ ssh root@<speaker-ip> \
 RUST_LOG=debug /data/open-xiaoai/start-agent.sh start
 ```
 
+日志可在 `agent.yaml` 的 `logging` 中设置 `level`（默认 `warn`）、`path`
+和 `max_size_bytes`（默认 2097152，即 2 MiB）。日志达到上限时清空文件并继续
+写入，不保留旧副本；标准输出和标准错误共用这个上限。显式设置 `RUST_LOG`
+会覆盖 `level`，`XIAOAI_AGENT_LOG` 会覆盖 `path`。启动配置读取失败时，错误
+仍由启动脚本写入其默认日志路径。
+
 确认后，在音箱上写入 `/data/init.sh` 开机自启：
 
 ```sh
